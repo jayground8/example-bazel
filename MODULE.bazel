@@ -1,0 +1,17 @@
+bazel_dep(name = "aspect_bazel_lib", version = "2.21.1")
+bazel_dep(name = "rules_oci", version = "2.2.6")
+bazel_dep(name = "rules_distroless", version = "0.5.3")
+apt = use_extension("@rules_distroless//apt:extensions.bzl", "apt")
+
+REPO = "trixie"
+
+
+apt.install(
+    name = REPO,
+    lock = "//:{}.lock.json".format(REPO),
+    manifest = "//:{}.yaml".format(REPO),
+    resolve_transitive = False,
+    mergedusr = True,
+)
+
+use_repo(apt, REPO)
